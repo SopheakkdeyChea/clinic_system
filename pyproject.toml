@@ -1,0 +1,23 @@
+[project]
+name = "carewell-backend"
+version = "0.1.0"
+description = "CareWell Clinic backend (Django REST Framework modular monolith)"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]
+ignore = ["DJ001", "DJ008", "DJ012"]
+
+[tool.ruff.lint.per-file-ignores]
+"*/tests/*" = ["E501"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+addopts = "-q --reuse-db"
+testpaths = ["apps", "tests"]

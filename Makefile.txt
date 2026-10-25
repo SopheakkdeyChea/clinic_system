@@ -1,0 +1,28 @@
+.PHONY: up down migrate bootstrap test lint format schema shell
+
+up:            ## start the local stack
+	docker compose up --build
+
+down:
+	docker compose down
+
+migrate:
+	docker compose run --rm api python manage.py migrate
+
+bootstrap:     ## create the first branch and Admin (asks for the password)
+	docker compose run --rm api python manage.py bootstrap
+
+test:          ## run the tests inside the container
+	docker compose run --rm -e DJANGO_SETTINGS_MODULE=config.settings.test api pytest
+
+lint:
+	ruff check . && ruff format --check .
+
+format:
+	ruff check . --fix && ruff format .
+
+schema:        ## export the OpenAPI file
+	docker compose run --rm api python manage.py spectacular --file docs/openapi.yaml
+
+shell:
+	docker compose run --rm api python manage.py shell
