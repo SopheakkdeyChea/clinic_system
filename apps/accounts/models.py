@@ -1,5 +1,3 @@
-import uuid
-
 from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.db import models
 from django.db.models import Q
@@ -10,7 +8,6 @@ from apps.core.models import BaseModel, LiveManager
 
 
 class Role(models.Model):
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     code = models.CharField(max_length=40, unique=True)
     name_en = models.CharField(max_length=100)
     name_km = models.CharField(max_length=100, blank=True, null=True)
@@ -29,7 +26,6 @@ class Role(models.Model):
 class RolePermission(models.Model):
     """Access level of one role on one module (the matrix on the Settings screen)."""
 
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     role = models.ForeignKey(Role, on_delete=models.CASCADE, related_name="permissions")
     module = models.CharField(max_length=30, choices=[(m, m) for m in MODULES])
     level = models.CharField(max_length=10, choices=[(lv, lv) for lv in LEVELS])
@@ -216,7 +212,6 @@ class StaffRequest(BaseModel):
 class AuthSession(models.Model):
     """One row per refresh token, so a session can be revoked and reuse can be detected."""
 
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="sessions")
     refresh_jti = models.CharField(max_length=64, unique=True)
     remember = models.BooleanField(default=False)

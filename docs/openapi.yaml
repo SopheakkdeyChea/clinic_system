@@ -266,8 +266,7 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
-          format: uuid
+          type: integer
         required: true
       tags:
       - api
@@ -380,8 +379,7 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
-          format: uuid
+          type: integer
         required: true
       tags:
       - api
@@ -412,8 +410,7 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
-          format: uuid
+          type: integer
         required: true
       tags:
       - api
@@ -471,8 +468,7 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
-          format: uuid
+          type: integer
         required: true
       tags:
       - api
@@ -491,8 +487,7 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
-          format: uuid
+          type: integer
         required: true
       tags:
       - api
@@ -525,8 +520,7 @@ paths:
       - in: path
         name: id
         schema:
-          type: string
-          format: uuid
+          type: integer
         required: true
       tags:
       - api
@@ -582,8 +576,7 @@ components:
           format: date-time
           readOnly: true
         actor:
-          type: string
-          format: uuid
+          type: integer
           readOnly: true
           nullable: true
         actor_username:
@@ -596,13 +589,11 @@ components:
           type: string
           readOnly: true
         object_id:
-          type: string
-          format: uuid
+          type: integer
           readOnly: true
           nullable: true
         patient_id:
-          type: string
-          format: uuid
+          type: integer
           readOnly: true
           nullable: true
         changes:
@@ -639,8 +630,7 @@ components:
       type: object
       properties:
         id:
-          type: string
-          format: uuid
+          type: integer
           readOnly: true
         code:
           type: string
@@ -735,8 +725,7 @@ components:
       type: object
       properties:
         id:
-          type: string
-          format: uuid
+          type: integer
           readOnly: true
         username:
           type: string
@@ -964,8 +953,7 @@ components:
       type: object
       properties:
         id:
-          type: string
-          format: uuid
+          type: integer
           readOnly: true
         full_name:
           type: string
@@ -1084,8 +1072,7 @@ components:
       type: object
       properties:
         id:
-          type: string
-          format: uuid
+          type: integer
           readOnly: true
         username:
           type: string

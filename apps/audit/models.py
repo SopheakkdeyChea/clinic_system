@@ -18,8 +18,8 @@ class AuditLog(models.Model):
     )
     action = models.CharField(max_length=60)  # 'auth.login', 'staff_request.approve', ...
     object_type = models.CharField(max_length=60)
-    object_id = models.UUIDField(null=True, blank=True)
-    patient_id = models.UUIDField(null=True, blank=True)  # set for anything touching a patient
+    object_id = models.BigIntegerField(null=True, blank=True)
+    patient_id = models.BigIntegerField(null=True, blank=True)  # set for anything touching a patient
     changes = models.JSONField(null=True, blank=True)
     ip = models.GenericIPAddressField(null=True, blank=True)
     user_agent = models.CharField(max_length=300, blank=True, null=True)

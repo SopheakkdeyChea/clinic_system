@@ -15,7 +15,7 @@ sign-in, audit, core.
 | Users | List, change role, suspend or disable (ends their sessions). At least one active Admin always remains |
 | Invite codes | Create, list, deactivate, limit uses, expire |
 | Audit | Append-only (the database refuses UPDATE, DELETE and TRUNCATE). Sign-ins, approvals, role changes, resets are recorded. `GET /api/v1/audit/` for Admins |
-| Core | Base model (UUID, branch, timestamps, soft delete), one error format, pagination, permission classes, health check |
+| Core | Base model (integer id, branch, timestamps, soft delete), one error format, pagination, permission classes, health check |
 | Gate rule | Every endpoint needs a valid token except sign-in, refresh, logout, staff request-access, health and the API docs |
 | Ops | Dockerfile, Docker Compose (db, redis, api, worker, beat), GitLab CI (lint, tests on PostgreSQL 16, OpenAPI check, image build), Makefile |
 
@@ -91,7 +91,7 @@ Errors always look like `{"error": {"code": "...", "message": "...", "details": 
 
 ```
 config/            settings (base, local, production, test), urls, celery, wsgi/asgi
-apps/core/         Branch, BaseModel (UUID, branch, timestamps, soft delete), errors, pagination, permissions
+apps/core/         Branch, BaseModel (integer id, branch, timestamps, soft delete), errors, pagination, permissions
 apps/accounts/     models, services (business rules), serializers, views, selectors, password policy
 apps/audit/        AuditLog model, record() service, read-only API, append-only trigger migration
 docker/            Dockerfile, entrypoint

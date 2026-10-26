@@ -1,5 +1,3 @@
-import uuid
-
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
@@ -8,7 +6,6 @@ from django.utils import timezone
 class Branch(models.Model):
     """A clinic site. Every business table points to one."""
 
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     code = models.CharField(max_length=20, unique=True)
     name_en = models.CharField(max_length=200)
     name_km = models.CharField(max_length=200, blank=True, null=True)
@@ -34,7 +31,6 @@ class LiveManager(models.Manager):
 class BaseModel(models.Model):
     """Base columns of every header table (see ERD conventions)."""
 
-    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     branch = models.ForeignKey("core.Branch", on_delete=models.PROTECT, related_name="+")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

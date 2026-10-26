@@ -15,23 +15,23 @@ urlpatterns = [
     # staff requests (Admin)
     path("staff-requests/", views.StaffRequestListView.as_view(), name="staff-request-list"),
     path(
-        "staff-requests/<uuid:pk>/approve/",
+        "staff-requests/<int:pk>/approve/",
         views.StaffRequestApproveView.as_view(),
         name="staff-request-approve",
     ),
     path(
-        "staff-requests/<uuid:pk>/reject/",
+        "staff-requests/<int:pk>/reject/",
         views.StaffRequestRejectView.as_view(),
         name="staff-request-reject",
     ),
     # users, roles, invite codes
     path("users/", views.UserListView.as_view(), name="user-list"),
-    path("users/<uuid:pk>/", views.UserDetailView.as_view(), name="user-detail"),
+    path("users/<int:pk>/", views.UserDetailView.as_view(), name="user-detail"),
     path(
-        "users/<uuid:pk>/reset-password/", views.UserResetPasswordView.as_view(), name="user-reset-password"
+        "users/<int:pk>/reset-password/", views.UserResetPasswordView.as_view(), name="user-reset-password"
     ),
     path("roles/", views.RoleListView.as_view(), name="role-list"),
     path("roles/<str:code>/permissions/", views.RolePermissionsView.as_view(), name="role-permissions"),
     path("invite-codes/", views.InviteCodeListCreateView.as_view(), name="invite-code-list"),
-    path("invite-codes/<uuid:pk>/", views.InviteCodeDetailView.as_view(), name="invite-code-detail"),
+    path("invite-codes/<int:pk>/", views.InviteCodeDetailView.as_view(), name="invite-code-detail"),
 ]
