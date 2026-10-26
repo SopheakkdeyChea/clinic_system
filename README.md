@@ -66,6 +66,14 @@ curl -s -X POST localhost:8000/api/v1/auth/staff/request-access/ -H 'Content-Typ
 curl -s -X POST localhost:8000/api/v1/staff-requests/$ID/approve/ -H "Authorization: Bearer $ACCESS" -d '{}'
 ```
 
+## Languages (English and Khmer)
+
+Error messages come back in English or Khmer. The language is, in order: the signed-in user's
+`locale` (`PATCH /api/v1/auth/me/` with `{"locale": "km"}`), `?lang=km`, the `Accept-Language`
+header, then English. Error `code` values never change, so a frontend can also translate by code.
+Roles and branches carry `name_en` and `name_km`. Translations live in `apps/core/i18n.py`;
+a message missing there is returned in English. Add new messages to that file.
+
 ## Endpoints (all under `/api/v1/`)
 
 | Method and path | Who | Purpose |

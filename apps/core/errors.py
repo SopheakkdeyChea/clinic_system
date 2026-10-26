@@ -7,6 +7,8 @@ from rest_framework import exceptions, status
 from rest_framework.response import Response
 from rest_framework.views import exception_handler as drf_exception_handler
 
+from apps.core.i18n import resolve_language, translate
+
 
 class ServiceError(Exception):
     """Raised by services for a business-rule failure. Views never catch it."""
@@ -27,6 +29,15 @@ def _body(code, message, details=None):
 
 
 def exception_handler(exc, context):
+    """Build the error response, with the message in English or Khmer (see apps.core.i18n)."""
+    response = _build_response(exc, context)
+    if response is not None:
+        lang = resolve_language(context.get("request"))
+        response.data = {"error": translate(response.data["error"], lang)}
+    return response
+
+
+def _build_response(exc, context):
     if isinstance(exc, ServiceError):
         return Response(_body(exc.code, exc.message, exc.details), status=exc.status_code)
 
